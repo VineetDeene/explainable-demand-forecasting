@@ -1,0 +1,56 @@
+{
+  "data_source": "synthetic",
+  "model": "gbm",
+  "backend": "sklearn_hist_gradient_boosting",
+  "attribution_method": "permutation importance (MAE increase) / occlusion; NOT SHAP",
+  "stability": {
+    "n_vectors": 4,
+    "n_features": 27,
+    "n_pairs_used": 6,
+    "n_pairs_skipped": 0,
+    "mean_spearman": 0.8710209752518101,
+    "min_spearman": 0.8100514527245208,
+    "mean_topk_jaccard": 0.7222222222222222,
+    "top_k": 5
+  },
+  "faithfulness_spearman_importance_vs_shift": 0.8002475017081878,
+  "faithfulness_deletion_curve": [
+    {
+      "k": 1,
+      "shift_top_k": 3.0013908084321805,
+      "shift_random_mean": 0.15781698334890176,
+      "ratio_top_over_random": 19.018173739873777,
+      "frac_random_beaten": 1.0
+    },
+    {
+      "k": 3,
+      "shift_top_k": 3.3379000650566075,
+      "shift_random_mean": 0.7569674559883213,
+      "ratio_top_over_random": 4.409568784827793,
+      "frac_random_beaten": 1.0
+    },
+    {
+      "k": 5,
+      "shift_top_k": 3.460051148744311,
+      "shift_random_mean": 0.7658642047344089,
+      "ratio_top_over_random": 4.517838968520809,
+      "frac_random_beaten": 1.0
+    }
+  ],
+  "local_example": {
+    "series_id": "FOODS_1_001_WI_1_validation",
+    "origin": 363,
+    "horizon": 7,
+    "prediction": 24.26829900179393,
+    "actual": 31.0
+  },
+  "shap": {
+    "status": "not_run",
+    "reason": "SHAP explanations need the optional dependency: pip install shap"
+  },
+  "tft": {
+    "status": "computed",
+    "origin": 391,
+    "note": "variable-selection / attention weights are diagnostics, not causal or necessarily faithful"
+  }
+}

@@ -1,0 +1,10 @@
+# SYNTHETIC data, all models, tiny sizes (minutes on CPU). Verifies the whole stack end to end.
+data:
+  source: synthetic
+models:
+  enabled: [naive, seasonal_naive, moving_average, sarimax, gbm, lstm, tft]
+  on_missing_dependency: error
+  gbm: {max_iter: 120}
+  sarimax: {max_series: 6, history_days: 200, maxiter: 30}
+  lstm: {epochs: 6, hidden: 32, max_samples_per_epoch: 6000, batch_size: 256}
+  tft: {epochs: 6, d_model: 16, heads: 2, max_samples_per_epoch: 6000, batch_size: 128}

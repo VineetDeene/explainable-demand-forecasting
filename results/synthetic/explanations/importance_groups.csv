@@ -1,0 +1,25 @@
+source,group,share,note
+gbm_permutation,sales_history,0.890920389992208,shares of different quantities; not equivalent across sources
+gbm_permutation,price,0.01700138197099784,shares of different quantities; not equivalent across sources
+gbm_permutation,calendar,0.06756571274023541,shares of different quantities; not equivalent across sources
+gbm_permutation,static_ids,0.023963910906293295,shares of different quantities; not equivalent across sources
+gbm_permutation,horizon_index,0.0005486043902653776,shares of different quantities; not equivalent across sources
+gbm_permutation,other,0.0,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,sales_history,0.08458647131919861,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,price,0.11216452717781067,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,calendar,0.8032490015029907,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,static_ids,0.0,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,horizon_index,0.0,shares of different quantities; not equivalent across sources
+tft_encoder_vsn,other,0.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,sales_history,0.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,price,0.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,calendar,1.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,static_ids,0.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,horizon_index,0.0,shares of different quantities; not equivalent across sources
+tft_decoder_vsn,other,0.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,sales_history,0.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,price,0.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,calendar,0.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,static_ids,1.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,horizon_index,0.0,shares of different quantities; not equivalent across sources
+tft_static_vsn,other,0.0,shares of different quantities; not equivalent across sources

@@ -1,0 +1,9 @@
+# Fast deterministic synthetic-data run (labelled SYNTHETIC everywhere).
+data:
+  source: synthetic
+  max_series: null
+models:
+  gbm:
+    max_iter: 120
+split:
+  train_origin_stride: 7

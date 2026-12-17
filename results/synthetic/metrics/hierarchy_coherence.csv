@@ -1,0 +1,12 @@
+origin,method,max_abs_gap,mean_abs_gap,coherent,data_source
+391,flat_seasonal_naive,0.0,0.0,True,synthetic
+391,bottom_up_seasonal_naive,0.0,0.0,True,synthetic
+391,flat_gbm_nodes,38.814913247360295,0.9694452810310469,False,synthetic
+391,bottom_up_gbm_nodes,0.0,0.0,True,synthetic
+391,ols_gbm_nodes,0.0,0.0,True,synthetic
+391,wls_struct_gbm_nodes,0.0,0.0,True,synthetic
+391,wls_var_gbm_nodes,0.0,0.0,True,synthetic
+391,mint_shrink_gbm_nodes,0.0,0.0,True,synthetic
+391,bottom_up_gbm_bottom_only,0.0,0.0,True,synthetic
+391,bottom_up_lstm_bottom_only,0.0,0.0,True,synthetic
+391,bottom_up_tft_bottom_only,0.0,0.0,True,synthetic

@@ -1,0 +1,11 @@
+.venv
+.git
+data/raw
+data/processed
+artifacts
+notebooks
+tests
+__pycache__
+*.pyc
+*.zip
+results/m5

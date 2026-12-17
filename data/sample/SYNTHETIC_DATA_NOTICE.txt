@@ -1,0 +1,1 @@
+These files are SYNTHETIC and follow the M5 schema. They are not real M5 data.

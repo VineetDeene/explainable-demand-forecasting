@@ -1,0 +1,9 @@
+# Dashboard-only dependencies (small). Streamlit Community Cloud reads the requirements file that sits next to
+# the entrypoint (app/streamlit_app.py) before the repo-root one, so the heavy root requirements.txt (torch, etc.)
+# is NOT installed for the deployed dashboard. Verify locally with: python scripts/check_deploy_imports.py
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+PyYAML>=6.0
+streamlit>=1.30
+plotly>=5.18

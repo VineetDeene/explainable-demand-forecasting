@@ -1,0 +1,80 @@
+# Default configuration. sample.yaml overrides selected keys (deep merge).
+project:
+  name: explainable-demand-forecasting
+  seed: 42
+data:
+  source: m5                 # "m5" (real files in raw_dir) or "synthetic"
+  raw_dir: data/raw
+  sample_dir: data/sample
+  max_series: 300            # random subset of the 30,490 M5 series (null = all)
+  subset_seed: 42
+  stores: null               # optional filter, e.g. ["CA_1"]
+  categories: null           # optional filter, e.g. ["FOODS"]
+  max_days: null             # keep only the last N days (null = all)
+forecast:
+  horizon: 28
+  seasonal_period: 7
+  min_history: 56            # earliest allowed forecast origin (day index)
+split:
+  n_val_windows: 1           # rolling 28-day validation windows
+  n_test_windows: 1          # rolling 28-day test windows (last windows of the data)
+  train_origin_stride: 7     # spacing of training forecast origins
+models:
+  enabled: [naive, seasonal_naive, moving_average, gbm]
+  moving_average_window: 28
+  on_missing_dependency: skip   # skip (warn + record in run_metadata) | error. A skipped model is never replaced.
+  sarimax:                      # needs statsmodels; fitted only for max_series representative series
+    order: [1, 0, 1]
+    seasonal_order: [1, 0, 1, 7]
+    max_series: 20
+    history_days: 365
+    maxiter: 50
+  lstm:                         # needs torch
+    lookback: 56
+    hidden: 64
+    epochs: 15
+    batch_size: 512
+    lr: 0.001
+    patience: 3
+    max_samples_per_epoch: 40000
+    device: auto                # auto | cpu | cuda
+  tft:                          # needs torch; custom implementation (see models/tft_model.py)
+    lookback: 56
+    d_model: 32
+    heads: 4
+    epochs: 15
+    batch_size: 256
+    lr: 0.001
+    patience: 3
+    max_samples_per_epoch: 40000
+    device: auto
+  gbm:
+    backend: auto            # auto | lightgbm | sklearn (explicit choice never falls back silently)
+    objective: poisson       # poisson | regression | tweedie (tweedie: LightGBM only)
+    sklearn_early_stopping: auto   # auto = ON above 10k rows (random hold-out!); set false for parity with LightGBM
+    prefer_lightgbm: true    # (backend: auto) falls back to sklearn HistGradientBoosting (reported in metadata)
+    learning_rate: 0.05
+    max_iter: 600              # 120 trees at lr 0.05 underfit (diagnose_gbm sweep); sample.yaml keeps 120 for speed
+    max_leaf_nodes: 31
+    min_samples_leaf: 40
+    l2_regularization: 1.0
+explainability:
+  n_repeats: 3
+  max_rows: 3000
+  top_k: [1, 3, 5]
+hierarchy:
+  reconciliation: [ols, wls_struct, wls_var, mint_shrink]
+  max_dense_cells: 40000000
+  reuse_node_forecasts: true # reuse cached node-GBM forecasts if config/origins unchanged (delete gbm_nodes__test.npz to refit)
+  fit_node_gbm: true         # global GBM over all nodes -> independent (incoherent) flat forecasts
+inventory:                   # ALL values are assumptions, not M5 fields
+  lead_time_days: 3
+  review_period_days: 1
+  service_level: 0.95
+  holding_cost_per_unit_day: 0.02
+  stockout_cost_per_unit: 1.0
+  order_cost: 2.0
+  initial_inventory: order_up_to
+output:
+  results_dir: results
+  artifacts_dir: artifacts

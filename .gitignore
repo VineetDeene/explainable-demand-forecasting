@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# results/m5/ holds forecasts derived from M5 data: keep it out of public repos (Kaggle rules)
+results/m5/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/models/*
+*.joblib
+.ipynb_checkpoints/
+.pytest_cache/
+*.zip
+
+# Environment variables and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Model checkpoints and binaries
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+
+# Python environments and caches
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

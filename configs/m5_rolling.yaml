@@ -1,0 +1,9 @@
+# Real-M5 rolling evaluation: 4 consecutive 28-day test windows (+1 validation window before them).
+# Models are fit ONCE on data before the first test window and scored on all windows (fixed-origin fit,
+# rolling evaluation) - not a refit at every window. Run:
+#   python scripts/run_pipeline.py --config configs/m5_rolling.yaml --source m5 --max-series 300 --stages all
+data:
+  source: m5
+split:
+  n_val_windows: 1
+  n_test_windows: 4

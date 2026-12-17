@@ -1,0 +1,158 @@
+{
+  "data_source": "synthetic",
+  "label": "SYNTHETIC data (not real M5)",
+  "stages": [
+    "hierarchy"
+  ],
+  "n_series": 48,
+  "n_days": 420,
+  "date_range": [
+    "2013-01-01",
+    "2014-02-24"
+  ],
+  "seed": 42,
+  "config": {
+    "project": {
+      "name": "explainable-demand-forecasting",
+      "seed": 42
+    },
+    "data": {
+      "source": "synthetic",
+      "raw_dir": "data/raw",
+      "sample_dir": "data/sample",
+      "max_series": 300,
+      "subset_seed": 42,
+      "stores": null,
+      "categories": null,
+      "max_days": null
+    },
+    "forecast": {
+      "horizon": 28,
+      "seasonal_period": 7,
+      "min_history": 56
+    },
+    "split": {
+      "n_val_windows": 1,
+      "n_test_windows": 1,
+      "train_origin_stride": 7
+    },
+    "models": {
+      "enabled": [
+        "naive",
+        "seasonal_naive",
+        "moving_average",
+        "sarimax",
+        "gbm",
+        "lstm",
+        "tft"
+      ],
+      "moving_average_window": 28,
+      "on_missing_dependency": "error",
+      "sarimax": {
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          1,
+          7
+        ],
+        "max_series": 6,
+        "history_days": 200,
+        "maxiter": 30
+      },
+      "lstm": {
+        "lookback": 56,
+        "hidden": 32,
+        "epochs": 6,
+        "batch_size": 256,
+        "lr": 0.001,
+        "patience": 3,
+        "max_samples_per_epoch": 6000,
+        "device": "auto"
+      },
+      "tft": {
+        "lookback": 56,
+        "d_model": 16,
+        "heads": 2,
+        "epochs": 6,
+        "batch_size": 128,
+        "lr": 0.001,
+        "patience": 3,
+        "max_samples_per_epoch": 6000,
+        "device": "auto"
+      },
+      "gbm": {
+        "backend": "auto",
+        "objective": "poisson",
+        "sklearn_early_stopping": "auto",
+        "prefer_lightgbm": true,
+        "learning_rate": 0.05,
+        "max_iter": 120,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      }
+    },
+    "explainability": {
+      "n_repeats": 3,
+      "max_rows": 3000,
+      "top_k": [
+        1,
+        3,
+        5
+      ]
+    },
+    "hierarchy": {
+      "reconciliation": [
+        "ols",
+        "wls_struct",
+        "wls_var",
+        "mint_shrink"
+      ],
+      "max_dense_cells": 40000000,
+      "reuse_node_forecasts": true,
+      "fit_node_gbm": true
+    },
+    "inventory": {
+      "lead_time_days": 3,
+      "review_period_days": 1,
+      "service_level": 0.95,
+      "holding_cost_per_unit_day": 0.02,
+      "stockout_cost_per_unit": 1.0,
+      "order_cost": 2.0,
+      "initial_inventory": "order_up_to"
+    },
+    "output": {
+      "results_dir": "results",
+      "artifacts_dir": "artifacts"
+    }
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.2",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "sklearn": "1.9.0",
+      "lightgbm": null,
+      "shap": null,
+      "torch": "2.12.0+cpu",
+      "statsmodels": "0.14.6",
+      "streamlit": "1.51.0",
+      "plotly": "6.8.0"
+    }
+  },
+  "created_utc": "2026-11-19T22:48:14.524330+00:00",
+  "wall_seconds": 2.4669096000725403,
+  "skipped_models": [],
+  "notes": [
+    "WRMSSE here follows the M5 formula on the chosen subset/windows: NOT comparable with the official leaderboard.",
+    "Inventory results are SIMULATED under configured assumptions (not M5 fields).",
+    "Explanations are permutation/occlusion diagnostics unless shap_global_importance.csv exists."
+  ]
+}

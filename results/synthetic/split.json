@@ -1,0 +1,16 @@
+{
+  "horizon": 28,
+  "n_days": 420,
+  "val_origins": [
+    363
+  ],
+  "test_origins": [
+    391
+  ],
+  "n_train_origins": 40,
+  "n_test_train_origins": 44,
+  "train_origin_range": [
+    56,
+    329
+  ]
+}

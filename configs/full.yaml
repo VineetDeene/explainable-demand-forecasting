@@ -1,0 +1,10 @@
+# ALL models: baselines + GBM + SARIMAX + LSTM + TFT. Needs: pip install -r requirements.txt (statsmodels, torch).
+# CPU-friendly sizes; for the full-size experiment use a Colab GPU and raise epochs / max_series.
+#   python scripts/smoke_deep_models.py                      # 1-minute check that the deep/stat models run
+#   python scripts/run_pipeline.py --config configs/full.yaml --source m5 --max-series 300 --stages all
+models:
+  enabled: [naive, seasonal_naive, moving_average, sarimax, gbm, lstm, tft]
+  on_missing_dependency: error   # fail loudly instead of skipping
+split:
+  n_val_windows: 1
+  n_test_windows: 4
